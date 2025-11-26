@@ -1,6 +1,6 @@
 class Soldier:
 
-    def __init__(self, idf_if: str,
+    def __init__(self, idf_id: str,
                   first_name: str, 
                   last_name: str,
                   gender: str,
@@ -8,7 +8,7 @@ class Soldier:
                   distance: int,
                   placement_status:str = 'לא שובץ'):
         
-        self.idf_if = idf_if
+        self.idf_id = idf_id
         self.first_name = first_name
         self.last_name = last_name
         self.gender = gender

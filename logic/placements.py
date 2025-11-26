@@ -22,10 +22,8 @@ def placements(current_dorms, soldiers):
         soldier = {"soldier": soldier,
                    "message": "The soldier is on the waiting list."}
         
-
-    return {"soldiers with room": len(soldiers_with_room),
-            "soldiers in waiting list": len(waiting_list),
-            "all soldiers": soldiers_with_room + waiting_list}
+    return (soldiers_with_room, waiting_list)
+    
 
                 
 

@@ -9,6 +9,7 @@ from logic.init_dorms import init_dorms
 
 
 
+
 @app.post('/assignWithCsv')
 def upload_csv(file: UploadFile):
     if file.content_type != 'text/csv':
@@ -25,10 +26,38 @@ def upload_csv(file: UploadFile):
 
     current_dorms = init_dorms()
 
-    response = placements(current_dorms, objs_soldiers)
+
+    global soldiers_with_room
+    global waiting_list
+    soldiers_with_room, waiting_list = placements(current_dorms, objs_soldiers)
+
+     
+    response = {"soldiers with room": len(soldiers_with_room),
+            "soldiers in waiting list": len(waiting_list),
+            "all soldiers": soldiers_with_room + waiting_list}
 
 
     return response
+
+
+@app.get('/waitingList')
+def get_waiting_list():
+    return {"waiting_list": waiting_list}
+
+@app.get('/search/{id}')
+def search_soldier_by_id(id: str):
+    for soldier in waiting_list:
+        if soldier.idf_id == id:
+            return soldier
+        
+    for soldier in soldiers_with_room:
+        if soldier.idf_id == id:
+            return soldier
+        
+    return {"message": "soldier not fount"}
+
+
+
 
 
 
